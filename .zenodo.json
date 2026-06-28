@@ -1,0 +1,31 @@
+{
+  "title": "MRI-based Radiomics for Prognosis of Non-Midline, Pediatric High-Grade Gliomas: analysis code",
+  "description": "Analysis code accompanying the study \"MRI-based Radiomics for Prognosis of Non-Midline, Pediatric High-Grade Gliomas\" (Journal of Neuro-Oncology, 2026). Reproduces the radiomics survival-analysis pipeline: minimum-redundancy maximum-relevance (mRMR) feature selection within k-fold cross-validation, multivariable Cox proportional-hazards modeling of overall survival, risk-score Kaplan-Meier stratification, and the anaplastic astrocytoma vs. glioblastoma comparison.",
+  "upload_type": "software",
+  "license": "MIT",
+  "version": "v1.0.0",
+  "keywords": [
+    "radiomics",
+    "pediatric high-grade glioma",
+    "glioblastoma",
+    "anaplastic astrocytoma",
+    "survival analysis",
+    "Cox proportional hazards",
+    "MRI"
+  ],
+  "creators": [
+    { "name": "Tolba, Mariam", "affiliation": "UMass Chan Medical School; Stanford University School of Medicine" },
+    { "name": "Zhang, Michael" },
+    { "name": "Duh, Jonathan K." },
+    { "name": "Liverani, Linda" },
+    { "name": "Campion, Andrew" },
+    { "name": "Chang, Julia" },
+    { "name": "Supakul, Nucharin" },
+    { "name": "Lober, Robert M." },
+    { "name": "Cheshier, Samuel H." },
+    { "name": "Mattonen, Sarah" },
+    { "name": "Jaju, Alok" },
+    { "name": "Yeom, Kristen W." },
+    { "name": "Prolo, Laura M." }
+  ]
+}
