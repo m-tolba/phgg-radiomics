@@ -1,0 +1,42 @@
+# Python dependencies for the pHGG radiomics survival-analysis pipeline.
+#
+# The paper reports Python 3.10.0. These pins were validated end-to-end on
+# Python 3.11 (the notebook runs and produces the reported analyses); they are a
+# known-working set for Python 3.10-3.11. The build order below matters because
+# the vendored pymRMRe package compiles a C++/Cython extension at install time.
+#
+# Recommended install (in a fresh virtual environment, with a C++ compiler available):
+#
+#     python3.11 -m venv .venv && source .venv/bin/activate
+#     pip install --upgrade pip
+#     pip install -r requirements.txt
+#     pip install --no-build-isolation ./pymrmre-1.0.7   # vendored mRMR package
+#
+# Notes:
+#   * pymRMRe (pymrmre==1.0.7) is vendored in ./pymrmre-1.0.7 and is installed
+#     separately (above). It is intentionally NOT listed here so `pip install -r`
+#     does not try to fetch it from PyPI. Its build needs numpy + Cython (<3),
+#     which are provided by this file, hence `--no-build-isolation`.
+#   * setuptools is pinned < 81 because lifelines 0.27.7 imports `pkg_resources`,
+#     which newer setuptools no longer ships.
+
+setuptools==68.2.2       # provides pkg_resources for lifelines (must come first)
+Cython==0.29.37          # build-time dependency for the vendored pymRMRe extension
+
+numpy==1.26.4
+pandas==1.5.3
+scipy==1.10.1
+scikit-learn==1.2.2
+scikit-survival==0.21.0  # Cox model + censored concordance index
+lifelines==0.27.7        # Cox summary, Kaplan-Meier, log-rank
+matplotlib==3.7.1
+openpyxl==3.1.2          # read .xlsx cohort files
+ipython==8.12.0          # display() in the notebooks
+
+# --- Notebook execution (optional; only needed to run .ipynb non-interactively) ---
+# nbconvert
+# ipykernel
+
+# --- Extras used only by the exploratory/ notebooks (optional) ---------------
+# imbalanced-learn==0.10.1   # RandomOverSampler in the AA-vs-GBM classifier
+# tensorflow                 # optional deep-learning variant of the classifier

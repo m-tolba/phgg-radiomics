@@ -1,0 +1,84 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both this repository and the paper listed under 'preferred-citation'."
+title: "Companion code: MRI-based Radiomics for Prognosis of Non-Midline, Pediatric High-Grade Gliomas"
+authors:
+  - family-names: Tolba
+    given-names: Mariam
+    affiliation: "UMass Chan Medical School; Department of Neurosurgery, Stanford University School of Medicine"
+  - family-names: Zhang
+    given-names: Michael
+  - family-names: Duh
+    given-names: "Jonathan K."
+  - family-names: Liverani
+    given-names: Linda
+  - family-names: Campion
+    given-names: Andrew
+  - family-names: Chang
+    given-names: Julia
+  - family-names: Supakul
+    given-names: Nucharin
+  - family-names: Lober
+    given-names: "Robert M."
+  - family-names: Cheshier
+    given-names: "Samuel H."
+  - family-names: Mattonen
+    given-names: Sarah
+  - family-names: Jaju
+    given-names: Alok
+  - family-names: Yeom
+    given-names: "Kristen W."
+  - family-names: Prolo
+    given-names: "Laura M."
+version: "1.0.0"
+date-released: "2026-06-27"
+url: "https://github.com/m-tolba/phgg-radiomics"
+repository-code: "https://github.com/m-tolba/phgg-radiomics"
+license: MIT
+keywords:
+  - radiomics
+  - pediatric high-grade glioma
+  - glioblastoma
+  - anaplastic astrocytoma
+  - survival analysis
+  - Cox proportional hazards
+  - MRI
+# Software archive DOI (fill in after creating a Zenodo release; see README):
+# doi: "10.5281/zenodo.XXXXXXX"
+preferred-citation:
+  type: article
+  title: "MRI-based Radiomics for Prognosis of Non-Midline, Pediatric High-Grade Gliomas"
+  authors:
+    - family-names: Tolba
+      given-names: Mariam
+    - family-names: Zhang
+      given-names: Michael
+    - family-names: Duh
+      given-names: "Jonathan K."
+    - family-names: Liverani
+      given-names: Linda
+    - family-names: Campion
+      given-names: Andrew
+    - family-names: Chang
+      given-names: Julia
+    - family-names: Supakul
+      given-names: Nucharin
+    - family-names: Lober
+      given-names: "Robert M."
+    - family-names: Cheshier
+      given-names: "Samuel H."
+    - family-names: Mattonen
+      given-names: Sarah
+    - family-names: Jaju
+      given-names: Alok
+    - family-names: Yeom
+      given-names: "Kristen W."
+    - family-names: Prolo
+      given-names: "Laura M."
+  journal: "Journal of Neuro-Oncology"
+  year: 2026
+  # Fill in once assigned by the journal:
+  # volume:
+  # issue:
+  # start:    # first page
+  # end:      # last page
+  # doi:      # article DOI
