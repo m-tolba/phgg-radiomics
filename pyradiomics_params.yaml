@@ -1,0 +1,137 @@
+# PyRadiomics parameter file reproducing the feature extraction of
+# "MRI-based Radiomics for Prognosis of Non-Midline, Pediatric High-Grade
+# Gliomas" (Journal of Neuro-Oncology, 2026).
+#
+# Use with PyRadiomics 2.2.0 (the version used in the study; pinned because
+# feature values are NOT guaranteed identical across PyRadiomics versions):
+#
+#     pip install pyradiomics==2.2.0
+#     pyradiomics <image.nii.gz> <tumor_mask.nii.gz> --param pyradiomics_params.yaml -o t1_features.csv -f csv
+#
+# Run once per sequence (axial gadolinium-enhanced T1 and axial T2), then
+# prefix the resulting feature columns with "t1_" / "t2_" respectively and
+# merge into one row per patient (see README -> "Use with your own data").
+#
+# This configuration yields 900 features per sequence (1800 per patient):
+#   original image:  12 shape + 18 first-order + 24 GLCM + 16 GLRLM + 16 GLSZM = 86
+#   3 LoG images (sigma 1, 3, 5 mm) and 8 wavelet decompositions:
+#                    (18 first-order + 24 GLCM + 16 GLRLM + 16 GLSZM) = 74 each
+#   86 + 11 * 74 = 900
+#
+# Reference: van Griethuysen et al., Computational Radiomics System to Decode
+# the Radiographic Phenotype. Cancer Research 77(21):e104-e107 (2017).
+# https://doi.org/10.1158/0008-5472.CAN-17-0339
+
+setting:
+  # Intensity normalization (paper: "normalize scale = 100")
+  normalize: true
+  normalizeScale: 100
+  # Resample to isotropic 1 mm voxels
+  resampledPixelSpacing: [1, 1, 1]
+  interpolator: sitkBSpline
+  # PyRadiomics 2.2.0 defaults (stated explicitly for transparency)
+  binWidth: 25
+  label: 1
+
+imageType:
+  Original: {}
+  LoG:
+    # Integer sigmas (not 1.0/3.0/5.0) so the output feature names are
+    # "log-sigma-1-mm-3D_..." etc., matching the study's column names exactly
+    # (float 1.0 would yield "log-sigma-1-0-mm-3D_...").
+    sigma: [1, 3, 5]
+  Wavelet: {}                # 8 decompositions: LLL ... HHH
+
+featureClass:
+  # Explicit feature lists matching the study's 1800-column table exactly.
+  shape:  # original image only (PyRadiomics computes shape once)
+    - Elongation
+    - Flatness
+    - Maximum2DDiameterColumn
+    - Maximum2DDiameterRow
+    - Maximum2DDiameterSlice
+    - Maximum3DDiameter
+    - MeshVolume
+    - SphericalDisproportion
+    - Sphericity
+    - SurfaceArea
+    - SurfaceVolumeRatio
+    - VoxelVolume
+  firstorder:
+    - 10Percentile
+    - 90Percentile
+    - Energy
+    - Entropy
+    - InterquartileRange
+    - Kurtosis
+    - Maximum
+    - Mean
+    - MeanAbsoluteDeviation
+    - Median
+    - Minimum
+    - Range
+    - RobustMeanAbsoluteDeviation
+    - RootMeanSquared
+    - Skewness
+    - TotalEnergy
+    - Uniformity
+    - Variance
+  glcm:
+    - Autocorrelation
+    - ClusterProminence
+    - ClusterShade
+    - ClusterTendency
+    - Contrast
+    - Correlation
+    - DifferenceAverage
+    - DifferenceEntropy
+    - DifferenceVariance
+    - Id
+    - Idm
+    - Idmn
+    - Idn
+    - Imc1
+    - Imc2
+    - InverseVariance
+    - JointAverage
+    - JointEnergy
+    - JointEntropy
+    - MCC
+    - MaximumProbability
+    - SumAverage
+    - SumEntropy
+    - SumSquares
+  glrlm:
+    - GrayLevelNonUniformity
+    - GrayLevelNonUniformityNormalized
+    - GrayLevelVariance
+    - HighGrayLevelRunEmphasis
+    - LongRunEmphasis
+    - LongRunHighGrayLevelEmphasis
+    - LongRunLowGrayLevelEmphasis
+    - LowGrayLevelRunEmphasis
+    - RunEntropy
+    - RunLengthNonUniformity
+    - RunLengthNonUniformityNormalized
+    - RunPercentage
+    - RunVariance
+    - ShortRunEmphasis
+    - ShortRunHighGrayLevelEmphasis
+    - ShortRunLowGrayLevelEmphasis
+  glszm:
+    - GrayLevelNonUniformity
+    - GrayLevelNonUniformityNormalized
+    - GrayLevelVariance
+    - HighGrayLevelZoneEmphasis
+    - LargeAreaEmphasis
+    - LargeAreaHighGrayLevelEmphasis
+    - LargeAreaLowGrayLevelEmphasis
+    - LowGrayLevelZoneEmphasis
+    - SizeZoneNonUniformity
+    - SizeZoneNonUniformityNormalized
+    - SmallAreaEmphasis
+    - SmallAreaHighGrayLevelEmphasis
+    - SmallAreaLowGrayLevelEmphasis
+    - ZoneEntropy
+    - ZonePercentage
+    - ZoneVariance

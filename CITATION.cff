@@ -42,8 +42,8 @@ keywords:
   - survival analysis
   - Cox proportional hazards
   - MRI
-# Software archive DOI (fill in after creating a Zenodo release; see README):
-# doi: "10.5281/zenodo.XXXXXXX"
+# Software archive DOI (Zenodo):
+doi: "10.5281/zenodo.20986782"
 preferred-citation:
   type: article
   title: "MRI-based Radiomics for Prognosis of Non-Midline, Pediatric High-Grade Gliomas"

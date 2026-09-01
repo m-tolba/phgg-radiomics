@@ -1,0 +1,6 @@
+id,age,sex,status,os,t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation,t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis,t2_wavelet-HLH_glcm_Idmn,t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis,t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis
+example-001,96,0,1,14.2,21.35,2410.7,0.9702,0.2811,0.4125
+example-002,142,1,0,36.5,12.88,1875.2,0.9855,0.1902,0.2210
+example-003,61,0,1,8.9,30.14,3350.9,0.9581,0.3520,0.5644
+example-004,120,1,1,22.0,17.02,2088.4,0.9743,0.2455,0.3307
+example-005,84,0,0,48.1,9.77,1540.6,0.9911,0.1488,0.1875

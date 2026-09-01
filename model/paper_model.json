@@ -1,0 +1,113 @@
+{
+  "name": "pHGG radiomics Cox survival model",
+  "paper": "MRI-based Radiomics for Prognosis of Non-Midline, Pediatric High-Grade Gliomas, Journal of Neuro-Oncology (2026)",
+  "training_cohort": "n=77 pediatric non-midline HGG, five institutions (patient data not distributed)",
+  "time_col": "os",
+  "time_units": "months",
+  "event_col": "status",
+  "feature_extraction": "PyRadiomics 2.2.0, normalize scale 100, 1 mm isotropic resampling (see pyradiomics_params.yaml)",
+  "variants": {
+    "radiomics": {
+      "features": [
+        "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation",
+        "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis",
+        "t2_wavelet-HLH_glcm_Idmn",
+        "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis",
+        "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis"
+      ],
+      "coefficients": {
+        "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation": -0.07654170300449606,
+        "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis": 0.00039750896961567126,
+        "t2_wavelet-HLH_glcm_Idmn": -1.0742919599009777,
+        "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis": -2.4784890415509415,
+        "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis": 3.2017389308931423
+      },
+      "hazard_ratios": {
+        "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation": 0.9263142833945903,
+        "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis": 1.0003975879867757,
+        "t2_wavelet-HLH_glcm_Idmn": 0.3415394933674763,
+        "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis": 0.08386985376732048,
+        "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis": 24.575227684987073
+      },
+      "p_values": {
+        "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation": 0.006186242795587714,
+        "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis": 0.008830872150969287,
+        "t2_wavelet-HLH_glcm_Idmn": 0.9303443863240276,
+        "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis": 0.06202807970922699,
+        "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis": 0.023831625837425284
+      },
+      "training_feature_means": {
+        "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation": 17.714322986207794,
+        "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis": 2226.916007622078,
+        "t2_wavelet-HLH_glcm_Idmn": 0.9665269135513005,
+        "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis": 0.25172689949767263,
+        "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis": 0.34821646609743473
+      },
+      "training_median_risk_score": -0.8883994846801697,
+      "training_concordance_in_sample": 0.6432783018867925
+    },
+    "combined": {
+      "features": [
+        "age",
+        "sex",
+        "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation",
+        "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis",
+        "t2_wavelet-HLH_glcm_Idmn",
+        "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis",
+        "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis"
+      ],
+      "coefficients": {
+        "age": 0.001602785460636585,
+        "sex": 0.1291785411376085,
+        "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation": -0.07627676132887962,
+        "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis": 0.0004172997658254675,
+        "t2_wavelet-HLH_glcm_Idmn": -1.952387246891422,
+        "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis": -2.6596944393701425,
+        "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis": 3.1465259494920472
+      },
+      "hazard_ratios": {
+        "age": 1.0016040706077662,
+        "sex": 1.137893266788864,
+        "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation": 0.9265597351667465,
+        "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis": 1.0004173868474853,
+        "t2_wavelet-HLH_glcm_Idmn": 0.14193483333522752,
+        "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis": 0.06996959843311995,
+        "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis": 23.25513457279515
+      },
+      "p_values": {
+        "age": 0.47830615787449127,
+        "sex": 0.7008423378300033,
+        "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation": 0.0062595715051125865,
+        "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis": 0.007570168965575277,
+        "t2_wavelet-HLH_glcm_Idmn": 0.8756635426389842,
+        "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis": 0.05459661142680816,
+        "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis": 0.02556192184319903
+      },
+      "training_feature_means": {
+        "age": 140.95064935064937,
+        "sex": 0.44155844155844154,
+        "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation": 17.714322986207794,
+        "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis": 2226.916007622078,
+        "t2_wavelet-HLH_glcm_Idmn": 0.9665269135513005,
+        "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis": 0.25172689949767263,
+        "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis": 0.34821646609743473
+      },
+      "training_median_risk_score": -1.5227623893164628,
+      "training_concordance_in_sample": 0.6515330188679245
+    }
+  },
+  "features": [
+    "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation",
+    "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis",
+    "t2_wavelet-HLH_glcm_Idmn",
+    "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis",
+    "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis"
+  ],
+  "coefficients": {
+    "t1_log-sigma-5-mm-3D_firstorder_MeanAbsoluteDeviation": -0.07654170300449606,
+    "t1_wavelet-LLL_glrlm_HighGrayLevelRunEmphasis": 0.00039750896961567126,
+    "t2_wavelet-HLH_glcm_Idmn": -1.0742919599009777,
+    "t2_wavelet-LHH_glrlm_LowGrayLevelRunEmphasis": -2.4784890415509415,
+    "t2_wavelet-HLH_glszm_LowGrayLevelZoneEmphasis": 3.2017389308931423
+  }
+}
